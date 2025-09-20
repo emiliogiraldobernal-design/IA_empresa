@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · ERP{% endblock %}
+
+{% block content %}
+  <div class="content-header">
+    <h1 class="h3">Dashboard</h1>
+    <p class="text-muted mb-0">Resumen general del sistema.</p>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <div class="h1 mb-0">{{ kpis.usuarios or 0 }}</div>
+          <div class="text-muted">Usuarios</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <div class="h1 mb-0">{{ kpis.roles or 0 }}</div>
+          <div class="text-muted">Roles</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <div class="h1 mb-0">{{ kpis.items or 0 }}</div>
+          <div class="text-muted">Ítems inventario</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <div class="h1 mb-0">{{ kpis.facturas or 0 }}</div>
+          <div class="text-muted">Facturas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

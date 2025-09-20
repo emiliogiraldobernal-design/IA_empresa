@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Inventarios - ERP{% endblock %}
+{% block content %}
+<h2>Gestión de Inventarios</h2>
+<p>Aquí podrás administrar productos, entradas y salidas.</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Jinja loop -->
+        {% for item in inventarios %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.nombre }}</td>
+            <td>{{ item.cantidad }}</td>
+            <td>{{ item.precio }}</td>
+            <td>
+                <a href="#" class="btn btn-sm btn-warning">Editar</a>
+                <a href="#" class="btn btn-sm btn-danger">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="#" class="btn btn-success">Agregar producto</a>
+{% endblock %}

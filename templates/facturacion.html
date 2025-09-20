@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Facturación - ERP{% endblock %}
+{% block content %}
+<h2>Módulo de Facturación</h2>
+<p>Administra clientes, facturas y movimientos de caja.</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th><th>Cliente</th><th>Total</th><th>Fecha</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for factura in facturas %}
+        <tr>
+            <td>{{ factura.id }}</td>
+            <td>{{ factura.cliente }}</td>
+            <td>{{ factura.total }}</td>
+            <td>{{ factura.fecha }}</td>
+            <td><a href="#" class="btn btn-sm btn-info">Ver</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="#" class="btn btn-primary">Nueva Factura</a>
+{% endblock %}

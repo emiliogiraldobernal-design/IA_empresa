@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Inicio · ERP{% endblock %}
+
+{% block content %}
+  <div class="content-header">
+    <h1 class="h3">Bienvenido</h1>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Panel principal</h5>
+          <p class="card-text">Accede a los módulos del ERP desde la barra superior.</p>
+          <a class="btn btn-primary" href="{{ url_for('usuarios.listar') }}">Ir a Usuarios</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Atajos</h5>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-secondary" href="{{ url_for('roles.listar') }}">Roles</a>
+            <a class="btn btn-outline-secondary" href="{{ url_for('inventarios.listar') }}">Inventarios</a>
+            <a class="btn btn-outline-secondary" href="{{ url_for('facturacion.listar') }}">Facturación</a>
+            {% if 'ajustes' in current_app.blueprints %}
+              <a class="btn btn-outline-secondary" href="{{ url_for('ajustes.listar') }}">Ajustes</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

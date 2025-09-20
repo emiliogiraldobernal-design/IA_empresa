@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Ajustes - ERP{% endblock %}
+{% block content %}
+<h2>Ajustes del sistema</h2>
+<form>
+    <div class="mb-3">
+        <label class="form-label">Nombre de la empresa</label>
+        <input type="text" class="form-control" value="Mi Empresa">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Moneda</label>
+        <select class="form-select">
+            <option>COP</option>
+            <option>USD</option>
+            <option>EUR</option>
+        </select>
+    </div>
+    <button class="btn btn-primary">Guardar cambios</button>
+</form>
+{% endblock %}
